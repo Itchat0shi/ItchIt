@@ -25,6 +25,7 @@ function list_art_files($dir) {
     $files = [];
     foreach ($all as $f) {
         if ($f == '.' || $f == '..') continue;
+        if ($f[0] === '.') continue;          // skip .keep, .gitkeep, etc.
         $p = $dir . '/' . $f;
         if (is_file($p)) $files[] = $f;
     }
